@@ -11,9 +11,12 @@
       
       <h2><%= post.title %></h2>
       <p><%= post.body %></p>
-      <p style="color: #666; font-size: 0.9em;">
-        Posted by: <%= post.user.email %>
-      </p>
+
+      <% if user_signed_in? %>
+        <p style="color: #666; font-size: 0.9em;">
+          Posted by: <%= post.user.email %>
+        </p>
+      <% end %>
 
       <hr>
 
