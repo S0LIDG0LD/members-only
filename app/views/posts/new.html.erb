@@ -2,6 +2,8 @@
 
 <h1>New post</h1>
 
+<p>Posting as: <strong><%= current_user.email %></strong></p>
+
 <%= render "form", post: @post %>
 
 <br>

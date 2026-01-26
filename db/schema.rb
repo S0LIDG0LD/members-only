@@ -10,14 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_26_102015) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_26_145655) do
   create_table "comments", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
     t.string "post"
+    t.integer "post_id", null: false
     t.string "references"
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.index ["post_id"], name: "index_comments_on_post_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
@@ -42,6 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_26_102015) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
   add_foreign_key "posts", "users"
 end
