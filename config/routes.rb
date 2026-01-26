@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  resources :posts, only: [:index, :new, :create] do
+    # This allows you to do POST /posts/:post_id/comments
+    resources :comments, only: [:create]
+  end
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
