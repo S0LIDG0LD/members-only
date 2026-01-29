@@ -10,5 +10,5 @@ class User < ApplicationRecord
 
   # Add this line so you can call current_user.posts
   # We specify 'Post' because the relationship is likely named 'comments'
- has_many :comments, dependent: :destroy
+  has_many :comments, dependent: :destroy
 end
